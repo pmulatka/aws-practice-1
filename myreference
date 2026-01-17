@@ -1,0 +1,32 @@
+Create AWS EC2 instance of type Ubuntu
+Edit inbound rule for port 8080.
+
+Create basic Hello rest API and import in intellij idea
+Reload maven, and create simple Hello Get api.
+create jar file using mvn package.
+
+Use Scp below command to copy jar from local to Ec2 home/ubuntu directory
+open Mobaxterm->local terminal-> goto directory of myapp.pem file and
+
+>chmod 400 myapp.pem
+>scp -i myapp.pem aws-restapi-0.0.1-SNAPSHOT.jar ubantu@13.235.81.7:/home/
+
+once jar is copied to EC2 , install jdk21 on ubuntu using below command
+>sudo apt update
+>sudo apt upgrade -y
+>sudo apt install -y openjdk-21-jdk
+
+>nohup java -jar /home/ubuntu/aws-restapi-0.0.1-SNAPSHOT.jar > /home/ubuntu/app.log 2>&1 &
+
+>scp -i myapp.pem aws-restapi-0.0.1-SNAPSHOT.jar ubantu@13.235.81.7:/home/
+
+echo "# aws-practice-1" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/pmulatka/aws-practice-1.git
+git push -u origin main
+
+
+
